@@ -58,7 +58,6 @@ A minimalist, warm, and cozy personal portfolio website accurately reflecting Sa
 ## 📬 Contact Links
 
 - **Email:** [falaksadiqua786@gmail.com](mailto:falaksadiqua786@gmail.com)
-- **Phone:** +91 9508021556
 - **GitHub:** [github.com/Sadiqua-Parween](https://github.com/Sadiqua-Parween)
 - **GitLab:** [gitlab.gnome.org/Sadiqua](https://gitlab.gnome.org/Sadiqua)
 - **LinkedIn:** [linkedin.com/in/sadiquaparween](https://www.linkedin.com/in/sadiquaparween/)
