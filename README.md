@@ -26,13 +26,6 @@ A minimalist, warm, and cozy personal portfolio website accurately reflecting Sa
    - Optimized multi-attribute search (price, location, category) by implementing compound indexing in MongoDB, reducing query latency from 380ms to under 75ms under simulated concurrent load.
    - Engineered the full-stack architecture end-to-end, integrated Cloudinary for optimized media pipelines, and deployed the live application.
 
-2. **Setu – Bidirectional Sign Language & Speech Communication System** &bull; *September 2026*
-   - **Tech Stack:** Python, OpenCV, MediaPipe, TensorFlow / PyTorch, React.js, FastAPI, Web Speech API
-   - Engineered a real-time assistive communication platform bridging the gap for deaf and mute individuals via bidirectional Sign-to-Speech and Text-to-Sign conversion.
-   - Trained a gesture classification pipeline using MediaPipe hand landmarks and deep learning, achieving 94% recognition accuracy across 30+ static and dynamic sign gestures.
-   - Optimized computer vision inference loops using OpenCV multi-threading, sustaining smooth 30+ FPS processing on low-power client hardware with sub-80ms translation latency.
-   - Integrated the Web Speech API and dynamic avatar animations to convert spoken/text inputs into continuous visual sign sequences in real time.
-
 ---
 
 ## 🎓 Education
