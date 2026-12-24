@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sadiqua Parween &bull; Resume</title>
+  <meta name="description" content="Resume of Sadiqua Parween - Software Engineering student at Newton School of Technology and GNOME contributor.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png?v=2">
+  <link rel="apple-touch-icon" href="favicon.png?v=2">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bodoni Moda"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0909',
+            noir: '#120c0d',
+            ivory: {
+              DEFAULT: '#f5ede1',
+              soft: '#ebe0d0',
+              dim: '#c7baa8',
+            },
+            crimson: {
+              DEFAULT: '#590d16',
+              deep: '#3a070d',
+            },
+            gold: '#d4af37',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html, body {
+      background-color: #0b0909;
+      color: #f5ede1;
+    }
+
+    .resume-backdrop {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(89, 13, 22, 0.55) 0%, rgba(11, 9, 9, 0.98) 65%),
+        #0b0909;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased resume-backdrop min-h-screen flex flex-col selection:bg-crimson selection:text-ivory">
+
+  <!-- Top Bar -->
+  <header class="w-full px-5 sm:px-10 lg:px-16 py-4 border-b border-ivory/15 bg-obsidian/90 backdrop-blur-md flex items-center justify-between gap-4 sticky top-0 z-30">
+    
+    <div class="flex items-center gap-4 text-xs font-mono uppercase tracking-[0.18em]">
+      <a href="index.html" class="text-ivory-dim hover:text-gold transition-colors flex items-center gap-1.5">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Portfolio</span>
+      </a>
+      <span class="text-ivory/25">|</span>
+      <span class="text-ivory font-medium hidden sm:inline">Sadiqua Parween &bull; Resume</span>
+    </div>
+
+    <a href="Sadiqua_Parween_Resume.pdf" download="Sadiqua_Parween_Resume.pdf" class="px-5 py-2 rounded-full bg-crimson hover:bg-crimson-deep border border-gold/60 text-ivory text-xs font-mono uppercase tracking-widest transition-all flex items-center gap-2 shadow-lg">
+      <i data-lucide="download" class="w-3.5 h-3.5 text-gold"></i>
+      <span>Download PDF</span>
+    </a>
+
+  </header>
+
+  <!-- Main Resume Viewer -->
+  <main class="flex-1 w-full px-4 sm:px-10 lg:px-16 py-6 flex flex-col">
+    <div class="flex-1 w-full min-h-[78vh] rounded-2xl overflow-hidden border border-ivory/20 bg-noir shadow-2xl flex flex-col">
+      <object 
+        data="Sadiqua_Parween_Resume.pdf#view=FitH" 
+        type="application/pdf" 
+        class="w-full flex-1 min-h-[78vh]"
+      >
+        <!-- Clean fallback for browsers that do not render inline PDFs -->
+        <div class="w-full h-full p-8 sm:p-12 bg-ivory text-obsidian flex flex-col items-center justify-center text-center space-y-5">
+          <div class="w-12 h-12 rounded-full bg-crimson text-ivory flex items-center justify-center">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1 max-w-md">
+            <h1 class="font-display text-2xl uppercase tracking-tight">Sadiqua Parween &mdash; Resume</h1>
+            <p class="text-xs sm:text-sm text-obsidian/75">
+              Inline PDF preview is unavailable on this browser. Open or download the PDF directly below.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="Sadiqua_Parween_Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-obsidian text-obsidian hover:bg-obsidian hover:text-ivory text-xs font-mono uppercase tracking-widest transition-all">
+              Open PDF
+            </a>
+            <a href="Sadiqua_Parween_Resume.pdf" download="Sadiqua_Parween_Resume.pdf" class="px-5 py-2.5 rounded-full bg-crimson text-ivory hover:bg-crimson-deep text-xs font-mono uppercase tracking-widest transition-all flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </div>
+      </object>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
