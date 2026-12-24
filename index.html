@@ -13,7 +13,7 @@
   <!-- Luxury Editorial Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,29 +23,30 @@
         extend: {
           fontFamily: {
             display: ['"Bodoni Moda"', 'serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
             script: ['"Pinyon Script"', 'cursive'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            obsidian: '#0a0808',
-            noir: '#120d0e',
-            ivory: '#ffffff',
-            pearl: '#f7f4f0',
+            obsidian: '#0b0909',
+            noir: '#120c0d',
+            ivory: {
+              DEFAULT: '#f5ede1',
+              soft: '#ebe0d0',
+              dim: '#c7baa8',
+            },
             crimson: {
               DEFAULT: '#590d16',
-              deep: '#3d080f',
-              rich: '#73121e',
+              deep: '#3a070d',
+              rich: '#72121e',
             },
             gold: {
               DEFAULT: '#d4af37',
-              light: '#e5cb7c',
-              muted: '#b89438',
+              soft: '#c9a648',
             }
           },
           animation: {
-            'spin-slow': 'spin 22s linear infinite',
+            'spin-slow': 'spin 24s linear infinite',
           }
         }
       }
@@ -57,141 +58,165 @@
 
   <style>
     html, body {
-      background-color: #0a0808;
-      color: #ffffff;
+      background-color: #0b0909;
+      color: #f5ede1;
     }
 
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0a0808; }
+    ::-webkit-scrollbar-track { background: #0b0909; }
     ::-webkit-scrollbar-thumb {
       background: #590d16;
       border-radius: 9999px;
-      border: 1px solid #d4af37;
     }
 
-    /* Editorial deep red & black ambient vignette behind Hero */
-    .hero-backdrop {
+    /* Atmospheric Deep Red & Black Hero Backdrop */
+    .hero-atmosphere {
       background:
-        radial-gradient(circle at 18% 42%, rgba(115, 18, 30, 0.72) 0%, rgba(61, 8, 15, 0.42) 34%, rgba(10, 8, 8, 0.98) 72%),
-        radial-gradient(circle at 88% 12%, rgba(89, 13, 22, 0.55) 0%, rgba(10, 8, 8, 0) 48%),
-        #0a0808;
+        radial-gradient(ellipse 42% 56% at 50% 62%, rgba(114, 18, 30, 0.72) 0%, rgba(58, 7, 13, 0.45) 45%, rgba(11, 9, 9, 0.98) 80%),
+        radial-gradient(circle at 16% 42%, rgba(114, 18, 30, 0.65) 0%, rgba(11, 9, 9, 0) 48%),
+        radial-gradient(circle at 86% 16%, rgba(89, 13, 22, 0.5) 0%, rgba(11, 9, 9, 0) 46%),
+        #0b0909;
     }
 
-    /* Subtle Deep Red silk/floral luxury swatch patterns using strictly Black, Deep Red & Gold */
+    /* Smooth feathered edge mask on the portrait container (no scissor cutout, melts into atmosphere) */
+    .portrait-feathered-wrap {
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 92%, transparent 100%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,1) 20%, rgba(0,0,0,1) 80%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 92%, transparent 100%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,1) 20%, rgba(0,0,0,1) 80%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .portrait-warm-tone {
+      filter: contrast(1.06) brightness(0.94) sepia(0.15);
+    }
+
+    .portrait-relight-overlay {
+      background: radial-gradient(
+        ellipse 62% 68% at 50% 45%,
+        rgba(11, 9, 9, 0) 32%,
+        rgba(89, 13, 22, 0.52) 64%,
+        rgba(11, 9, 9, 0.94) 94%
+      );
+    }
+
+    /* Warm subtle thumbnail blend in contact card */
+    .thumb-blend {
+      filter: contrast(1.05) sepia(0.12);
+    }
+
+    /* Deep Red + Black luxury swatch patterns (Gold only as tiny highlight) */
     .swatch-1 {
-      background: radial-gradient(circle at 30% 30%, #73121e 0%, #3d080f 55%, #0a0808 100%);
+      background: radial-gradient(circle at 30% 30%, #72121e 0%, #3a070d 55%, #0b0909 100%);
     }
     .swatch-2 {
       background:
-        repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.14) 0px, rgba(212, 175, 55, 0.14) 1px, transparent 1px, transparent 9px),
-        linear-gradient(145deg, #590d16 0%, #0a0808 90%);
+        repeating-linear-gradient(135deg, rgba(245, 237, 225, 0.08) 0px, rgba(245, 237, 225, 0.08) 1px, transparent 1px, transparent 9px),
+        linear-gradient(145deg, #590d16 0%, #0b0909 92%);
     }
     .swatch-3 {
       background:
-        radial-gradient(circle at 70% 35%, rgba(212, 175, 55, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 40% 60%, #73121e 0%, #260509 65%, #0a0808 100%);
+        radial-gradient(circle at 70% 35%, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 40% 60%, #72121e 0%, #260509 65%, #0b0909 100%);
     }
     .swatch-4 {
       background:
-        radial-gradient(circle at 50% 50%, transparent 35%, rgba(212, 175, 55, 0.22) 36%, transparent 38%),
-        linear-gradient(160deg, #3d080f 0%, #590d16 50%, #0a0808 100%);
+        radial-gradient(circle at 50% 50%, transparent 35%, rgba(245, 237, 225, 0.12) 36%, transparent 38%),
+        linear-gradient(160deg, #3a070d 0%, #590d16 50%, #0b0909 100%);
     }
 
-    /* Soft lift on cards */
     .luxury-card {
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
     }
     .luxury-card:hover {
-      transform: translateY(-4px);
-    }
-
-    /* Portrait cutout subtle drop shadow */
-    .portrait-cutout {
-      filter: grayscale(100%) contrast(1.06) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85));
+      transform: translateY(-3px);
     }
   </style>
 </head>
 
-<body class="font-sans antialiased bg-obsidian text-ivory min-h-screen flex flex-col justify-between selection:bg-gold selection:text-obsidian overflow-x-hidden">
+<body class="font-sans antialiased bg-obsidian text-ivory min-h-screen flex flex-col justify-between selection:bg-crimson selection:text-ivory overflow-x-hidden">
 
   <!-- ======================================================== -->
-  <!-- 1. HERO SECTION (BLACK + DEEP RED + GOLD + WHITE)        -->
+  <!-- 1. HERO SECTION                                          -->
   <!-- ======================================================== -->
-  <section class="hero-backdrop w-full relative overflow-hidden">
+  <section class="hero-atmosphere w-full relative overflow-hidden">
 
     <!-- Top Micro-Navigation Bar -->
-    <header class="w-full px-5 sm:px-10 lg:px-16 pt-5 pb-2 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-ivory/80 relative z-30">
+    <header class="w-full px-5 sm:px-10 lg:px-16 pt-5 pb-2 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-ivory-soft relative z-30">
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></span>
         <span>Sadiqua Parween</span>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-8 text-ivory/75">
-        <a href="#about" class="hover:text-gold transition-colors">About</a>
-        <a href="#work" class="hover:text-gold transition-colors">Work &amp; Experience</a>
-        <a href="#skills" class="hover:text-gold transition-colors">Skills</a>
-        <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+      <nav class="hidden lg:flex items-center gap-8 text-ivory-dim">
+        <a href="#about" class="hover:text-ivory transition-colors">About</a>
+        <a href="#work" class="hover:text-ivory transition-colors">Work</a>
+        <a href="#skills" class="hover:text-ivory transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-ivory transition-colors">Contact</a>
       </nav>
 
       <div class="flex items-center gap-4">
-        <span class="hidden sm:inline text-gold/90">Bengaluru, India</span>
-        <a href="Sadiqua_Parween_Resume.pdf" download="Sadiqua_Parween_Resume.pdf" target="_blank" class="px-3.5 py-1.5 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-obsidian transition-all flex items-center gap-1.5 tracking-widest">
+        <span class="hidden sm:inline text-ivory-dim">Bengaluru</span>
+        <a href="Sadiqua_Parween_Resume.pdf" download="Sadiqua_Parween_Resume.pdf" target="_blank" class="px-3.5 py-1.5 rounded-full border border-ivory/40 text-ivory hover:border-gold hover:text-gold transition-all flex items-center gap-1.5 tracking-widest">
           <i data-lucide="file-text" class="w-3 h-3"></i>
           <span>Resume</span>
         </a>
       </div>
     </header>
 
-    <!-- Main Editorial Hero Content -->
+    <!-- Main Editorial Hero Composition -->
     <div class="w-full px-5 sm:px-10 lg:px-16 pt-3 sm:pt-4 relative">
       
-      <!-- Giant Full-Width Editorial Display Word: PORTFOLIO -->
+      <!-- Giant Display Heading: Warm Ivory -->
       <div class="w-full text-center select-none pointer-events-none relative z-10">
-        <h1 class="font-display font-normal uppercase tracking-[-0.03em] leading-[0.86] text-gold-light text-[15.2vw] sm:text-[14.5vw] lg:text-[13.6vw] whitespace-nowrap">
+        <h1 class="font-display font-normal uppercase tracking-[-0.03em] leading-[0.86] text-ivory/90 text-[15.2vw] sm:text-[14.5vw] lg:text-[13.6vw] whitespace-nowrap">
           PORTFOLIO
         </h1>
       </div>
 
-      <!-- 3-Column Editorial Hero Composition (Text Left | Cutout Center | Script + List Right) -->
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-4 -mt-4 sm:-mt-12 lg:-mt-32 relative z-20">
+      <!-- 3-Column Hero: Left Info | Center Blended Portrait | Right Script & Focus -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-4 -mt-4 sm:-mt-12 lg:-mt-28 relative z-20">
         
-        <!-- Left Column: Identity & Short Intro -->
+        <!-- Left Column -->
         <div class="lg:col-span-4 pb-6 lg:pb-14 space-y-4 order-2 lg:order-1">
           <div class="space-y-1">
-            <span class="block text-xs font-mono uppercase tracking-[0.25em] text-ivory/75">I'm</span>
-            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-gold leading-none">
+            <span class="block text-xs font-mono uppercase tracking-[0.25em] text-ivory-dim">I'm</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-ivory leading-none">
               Sadiqua<br>Parween
             </h2>
-            <p class="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-ivory/85 pt-1.5">
-              Software Engineer &amp; GNOME Contributor
+            <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-ivory-dim pt-1.5">
+              Software Engineer &bull; GNOME
             </p>
           </div>
 
-          <p class="text-xs sm:text-sm text-ivory/75 leading-relaxed max-w-sm">
-            Software Engineering student at <strong class="text-ivory font-medium">Newton School of Technology (S-VYASA)</strong>. Building responsive web apps, fast REST APIs, and upstream open-source software.
+          <p class="text-xs sm:text-sm text-ivory-soft/85 leading-relaxed max-w-xs">
+            CS &amp; AI student at Newton School of Technology (S-VYASA).
           </p>
 
-          <!-- Clean Monochrome/Gold Platform Icons -->
+          <!-- Clean Platform Icons -->
           <div class="flex items-center gap-3 pt-1">
-            <a href="https://github.com/Sadiqua-Parween" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-gold/50 bg-obsidian/70 flex items-center justify-center text-ivory hover:bg-gold hover:text-obsidian hover:border-gold transition-all" title="GitHub">
+            <a href="https://github.com/Sadiqua-Parween" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-ivory/35 bg-obsidian/70 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition-all" title="GitHub">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
               </svg>
             </a>
 
-            <a href="https://gitlab.gnome.org/Sadiqua" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-gold/50 bg-obsidian/70 flex items-center justify-center text-ivory hover:bg-gold hover:text-obsidian hover:border-gold transition-all" title="GNOME GitLab">
+            <a href="https://gitlab.gnome.org/Sadiqua" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-ivory/35 bg-obsidian/70 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition-all" title="GNOME GitLab">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M22.65 14.39L20.6 8.08c-.1-.32-.38-.54-.72-.54-.34 0-.62.22-.72.54l-1.95 6.01H6.79l-1.95-6.01c-.1-.32-.38-.54-.72-.54-.34 0-.62.22-.72.54L1.35 14.39c-.11.33-.01.7.25.92L12 23.36l10.4-8.05c.26-.22.36-.59.25-.92z"/>
               </svg>
             </a>
 
-            <a href="https://www.linkedin.com/in/sadiquaparween/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-gold/50 bg-obsidian/70 flex items-center justify-center text-ivory hover:bg-gold hover:text-obsidian hover:border-gold transition-all" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/sadiquaparween/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-ivory/35 bg-obsidian/70 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition-all" title="LinkedIn">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
               </svg>
             </a>
 
-            <a href="mailto:falaksadiqua786@gmail.com" class="w-9 h-9 rounded-full border border-gold/50 bg-obsidian/70 flex items-center justify-center text-ivory hover:bg-gold hover:text-obsidian hover:border-gold transition-all" title="Email">
+            <a href="mailto:falaksadiqua786@gmail.com" class="w-9 h-9 rounded-full border border-ivory/35 bg-obsidian/70 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition-all" title="Email">
               <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
                 <rect width="20" height="16" x="2" y="4" rx="2"/>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -200,39 +225,40 @@
           </div>
         </div>
 
-        <!-- Center Column: Cutout Portrait Overlapping the Display Text & Resting on White Band -->
+        <!-- Center Column: Original Portrait Blended Into Atmosphere (Not Cut Out) -->
         <div class="lg:col-span-4 flex justify-center items-end order-1 lg:order-2">
-          <div class="relative w-64 sm:w-80 lg:w-full max-w-[360px] xl:max-w-[390px] flex justify-center">
+          <div class="relative w-72 sm:w-80 lg:w-full max-w-[390px] aspect-[682/1024] flex items-end justify-center portrait-feathered-wrap overflow-hidden">
             <img 
-              src="profile-cutout.png" 
+              src="profile.jpg" 
               alt="Sadiqua Parween portrait" 
-              class="w-full h-auto object-contain portrait-cutout block select-none"
+              class="w-full h-full object-cover object-top portrait-warm-tone select-none"
               loading="eager"
             />
+            <div class="absolute inset-0 portrait-relight-overlay pointer-events-none"></div>
           </div>
         </div>
 
-        <!-- Right Column: Script Tagline, Focus List & Circular Badge -->
-        <div class="lg:col-span-4 pb-6 lg:pb-12 flex flex-col items-start lg:items-end justify-end space-y-5 order-3">
+        <!-- Right Column: Script Tagline, Short Focus List & Stamp -->
+        <div class="lg:col-span-4 pb-6 lg:pb-14 flex flex-col items-start lg:items-end justify-end space-y-5 order-3">
           
           <div class="lg:text-right space-y-1">
-            <div class="font-script text-3xl sm:text-4xl text-gold leading-tight">
-              Code That Solves<br>Real Problems
+            <div class="font-script text-3xl sm:text-4xl text-ivory leading-tight">
+              Clean Code,<br>Real Impact
             </div>
             <div class="text-gold text-sm font-mono pt-1">&#10022;</div>
           </div>
 
-          <ul class="text-[11px] font-mono uppercase tracking-[0.2em] text-ivory/80 space-y-1.5 lg:text-right">
-            <li>Full-Stack Development</li>
-            <li>Scalable REST APIs</li>
-            <li>GNOME Open Source</li>
-            <li>Data Structures &amp; Algorithms</li>
+          <ul class="text-[11px] font-mono uppercase tracking-[0.2em] text-ivory-dim space-y-1.5 lg:text-right">
+            <li>Full-Stack Web</li>
+            <li>REST APIs</li>
+            <li>Open Source</li>
+            <li>Data Structures</li>
           </ul>
 
-          <!-- Circular Stamp Badge -->
+          <!-- Circular Stamp Badge (Gold Accent) -->
           <div class="pt-1 hidden sm:flex items-center justify-center">
             <div class="relative w-20 h-20 flex items-center justify-center">
-              <svg class="w-full h-full animate-spin-slow text-gold" viewBox="0 0 100 100">
+              <svg class="w-full h-full animate-spin-slow text-ivory/75" viewBox="0 0 100 100">
                 <defs>
                   <path id="heroStampCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
                 </defs>
@@ -253,29 +279,28 @@
 
 
   <!-- ======================================================== -->
-  <!-- 2. WHITE EDITORIAL BAND: ABOUT ME & WHAT I AIM TO BE     -->
-  <!--    (Matches the crisp light rounded card band in photo)  -->
+  <!-- 2. WARM IVORY BAND: ABOUT & GOALS                        -->
   <!-- ======================================================== -->
   <section id="about" class="w-full px-3 sm:px-6 lg:px-10 -mt-1 relative z-30">
-    <div class="w-full bg-pearl text-obsidian rounded-2xl sm:rounded-3xl px-6 sm:px-10 lg:px-14 py-10 sm:py-12 border border-gold/40 shadow-2xl">
+    <div class="w-full bg-ivory text-obsidian rounded-2xl sm:rounded-3xl px-6 sm:px-10 lg:px-14 py-10 sm:py-12 border border-crimson/20 shadow-2xl">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         
-        <!-- Left Intro Column -->
-        <div class="lg:col-span-3 space-y-4">
+        <!-- Left Intro -->
+        <div class="lg:col-span-3 space-y-3">
           <div>
             <h2 class="font-display text-3xl sm:text-4xl uppercase leading-[0.95] text-obsidian tracking-tight">
               About<br>&amp; Goals
             </h2>
-            <div class="text-crimson text-base font-mono mt-2">&#10022;</div>
+            <div class="text-gold text-sm font-mono mt-2">&#10022;</div>
           </div>
 
-          <p class="text-xs sm:text-sm text-obsidian/75 leading-relaxed">
-            I am pursuing my B.Tech in Computer Science and AI at Newton School of Technology (S-VYASA University). I enjoy writing clean, efficient code and solving everyday problems through software.
+          <p class="text-xs sm:text-sm text-obsidian/80 leading-relaxed">
+            B.Tech CS &amp; AI student at Newton School of Technology.
           </p>
         </div>
 
-        <!-- Right 4 Pillars Grid (01 - 04) -->
+        <!-- Right 4 Pillars (Short 2-3 Word Bullets) -->
         <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <!-- 01 -->
@@ -285,9 +310,10 @@
               <h3 class="font-display text-sm uppercase tracking-wider font-semibold text-obsidian">
                 Full-Stack Web
               </h3>
-              <p class="text-xs text-obsidian/75 leading-relaxed">
-                Building responsive applications and scalable REST APIs with React, Node.js, Express, and FastAPI.
-              </p>
+              <ul class="text-xs text-obsidian/80 space-y-1">
+                <li>&bull; Responsive web apps</li>
+                <li>&bull; Scalable REST APIs</li>
+              </ul>
             </div>
             <div class="font-display text-xl text-crimson font-medium pt-1">01</div>
           </div>
@@ -299,9 +325,10 @@
               <h3 class="font-display text-sm uppercase tracking-wider font-semibold text-obsidian">
                 Open Source
               </h3>
-              <p class="text-xs text-obsidian/75 leading-relaxed">
-                Contributing upstream fixes in C, GObject, JavaScript/GJS, and GTK4 to GNOME for millions of Linux users.
-              </p>
+              <ul class="text-xs text-obsidian/80 space-y-1">
+                <li>&bull; GNOME contributions</li>
+                <li>&bull; C &amp; GTK4 fixes</li>
+              </ul>
             </div>
             <div class="font-display text-xl text-crimson font-medium pt-1">02</div>
           </div>
@@ -313,9 +340,10 @@
               <h3 class="font-display text-sm uppercase tracking-wider font-semibold text-obsidian">
                 What I Aim To Be
               </h3>
-              <p class="text-xs text-obsidian/75 leading-relaxed">
-                A thoughtful Software Engineer crafting reliable, user-friendly products that solve practical problems.
-              </p>
+              <ul class="text-xs text-obsidian/80 space-y-1">
+                <li>&bull; Software engineer</li>
+                <li>&bull; Clean code builder</li>
+              </ul>
             </div>
             <div class="font-display text-xl text-crimson font-medium pt-1">03</div>
           </div>
@@ -325,11 +353,12 @@
             <div class="space-y-3">
               <div class="w-full aspect-square rounded-lg swatch-4 border border-obsidian/15"></div>
               <h3 class="font-display text-sm uppercase tracking-wider font-semibold text-obsidian">
-                Core Foundations
+                Foundations
               </h3>
-              <p class="text-xs text-obsidian/75 leading-relaxed">
-                Grounded in Data Structures and Algorithms, PostgreSQL, MongoDB, Git, and Docker workflows.
-              </p>
+              <ul class="text-xs text-obsidian/80 space-y-1">
+                <li>&bull; DSA &amp; databases</li>
+                <li>&bull; Git &amp; Docker</li>
+              </ul>
             </div>
             <div class="font-display text-xl text-crimson font-medium pt-1">04</div>
           </div>
@@ -344,7 +373,6 @@
 
   <!-- ======================================================== -->
   <!-- 3. SELECTED WORK, EXPERIENCE & EDUCATION                 -->
-  <!--    (Matches the 3-card Black / Deep Red / White grid)    -->
   <!-- ======================================================== -->
   <section id="work" class="w-full px-5 sm:px-10 lg:px-16 py-14 sm:py-16 space-y-10">
     
@@ -353,27 +381,27 @@
       <!-- Left Editorial Header -->
       <div class="lg:col-span-3 space-y-4">
         <h2 class="font-display text-3xl sm:text-4xl uppercase leading-[0.95] text-ivory tracking-tight">
-          Selected<br>Work &amp;<br><span class="text-gold">Journey</span>
+          Selected<br>Work
         </h2>
         <div class="text-gold text-sm font-mono">&#10022;</div>
-        <p class="text-xs sm:text-sm text-ivory/70 leading-relaxed">
-          Verified open-source contributions at GNOME, full-stack project work, and academic track.
+        <p class="text-xs sm:text-sm text-ivory-dim leading-relaxed">
+          Experience, projects, and education.
         </p>
         <div class="pt-1">
-          <a href="https://github.com/Sadiqua-Parween" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-gold/60 text-[11px] font-mono uppercase tracking-widest text-gold hover:bg-gold hover:text-obsidian transition-all">
+          <a href="https://github.com/Sadiqua-Parween" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-ivory/40 text-[11px] font-mono uppercase tracking-widest text-ivory hover:border-gold hover:text-gold transition-all">
             <span>View GitHub</span>
             <span>&rarr;</span>
           </a>
         </div>
       </div>
 
-      <!-- Right 3 Showcase Cards: 1) Black Card, 2) Deep Red Card, 3) White Card -->
+      <!-- Right 3 Showcase Cards: Black / Deep Red / Warm Ivory -->
       <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        <!-- CARD 1 (BLACK): GNOME FOUNDATION EXPERIENCE -->
-        <article id="experience" class="bg-noir border border-gold/40 rounded-xl p-6 flex flex-col justify-between space-y-5 luxury-card">
+        <!-- CARD 1 (BLACK): GNOME FOUNDATION -->
+        <article id="experience" class="bg-noir border border-crimson-rich/50 rounded-xl p-6 flex flex-col justify-between space-y-5 luxury-card">
           <div class="space-y-3">
-            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-gold">
+            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ivory-dim">
               <span>Experience</span>
               <span>Sep 2026 &ndash; Present</span>
             </div>
@@ -382,60 +410,62 @@
               GNOME Foundation
             </h3>
 
-            <p class="text-[11px] font-mono text-gold/90">
-              Open Source Software Engineer &bull; Remote
+            <p class="text-[11px] font-mono text-gold">
+              Open Source Engineer
             </p>
 
-            <ul class="text-xs text-ivory/75 space-y-2 leading-relaxed pt-1">
-              <li>&bull; Merged responsive slider UI alignment into upstream <strong class="text-ivory">GNOME Settings (GNOME 52)</strong> using GTK4 and Libadwaita.</li>
-              <li>&bull; Fixed an async state desync bug in <strong class="text-ivory">GNOME Shell (JavaScript/GJS)</strong>, closing 4 open upstream volume issues.</li>
-              <li>&bull; Eliminated multi-second UI freezes in GNOME Shell during app icon drag-and-drop reordering.</li>
-              <li>&bull; Fixed session state tracking in <strong class="text-ivory">C and GObject</strong> for GNOME Control Center on locale change.</li>
+            <ul class="text-xs text-ivory-soft/85 space-y-2 pt-1">
+              <li>&bull; GNOME 52 UI</li>
+              <li>&bull; GTK4 &amp; Libadwaita</li>
+              <li>&bull; 4 volume fixes</li>
+              <li>&bull; C &amp; GObject</li>
+              <li>&bull; Drag-drop sync</li>
             </ul>
           </div>
 
-          <div class="pt-3 border-t border-gold/25 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
-            <span class="text-ivory/60">GTK4 &bull; C &bull; GJS</span>
-            <a href="https://gitlab.gnome.org/Sadiqua" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">
+          <div class="pt-3 border-t border-ivory/15 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
+            <span class="text-ivory-dim">Remote</span>
+            <a href="https://gitlab.gnome.org/Sadiqua" target="_blank" rel="noopener noreferrer" class="text-ivory hover:text-gold transition-colors">
               GitLab &rarr;
             </a>
           </div>
         </article>
 
         <!-- CARD 2 (DEEP RED): RENTU PROJECT -->
-        <article id="projects" class="bg-crimson border border-gold/45 rounded-xl p-6 flex flex-col justify-between space-y-5 luxury-card">
+        <article id="projects" class="bg-crimson border border-ivory/20 rounded-xl p-6 flex flex-col justify-between space-y-5 luxury-card">
           <div class="space-y-3">
-            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-gold-light">
+            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ivory-dim">
               <span>Project</span>
-              <span>October 2026</span>
+              <span>Oct 2026</span>
             </div>
 
             <h3 class="font-display text-2xl uppercase tracking-wide text-ivory leading-tight">
               Rentu
             </h3>
 
-            <p class="text-[11px] font-mono text-gold-light/90">
-              Peer-to-Peer Rental Platform
+            <p class="text-[11px] font-mono text-gold">
+              Campus Rental App
             </p>
 
-            <ul class="text-xs text-ivory/85 space-y-2 leading-relaxed pt-1">
-              <li>&bull; Enables students to list, discover, and rent campus items (calculators, cameras, books).</li>
-              <li>&bull; Built a collision algorithm preventing double-booking across simultaneous checkouts.</li>
-              <li>&bull; Implemented MongoDB compound indexing, cutting search latency from 380ms to <strong class="text-gold-light">under 75ms</strong>.</li>
-              <li>&bull; Integrated Cloudinary media pipelines and deployed live on Vercel/Render.</li>
+            <ul class="text-xs text-ivory/90 space-y-2 pt-1">
+              <li>&bull; Peer-to-peer rentals</li>
+              <li>&bull; MERN stack</li>
+              <li>&bull; No double-booking</li>
+              <li>&bull; &lt;75ms search</li>
+              <li>&bull; Cloudinary media</li>
             </ul>
           </div>
 
-          <div class="pt-3 border-t border-gold/30 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
-            <span class="text-ivory/75">MERN &bull; JWT</span>
-            <a href="https://github.com/Sadiqua-Parween/Rentu" target="_blank" rel="noopener noreferrer" class="text-gold-light hover:underline">
+          <div class="pt-3 border-t border-ivory/20 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
+            <span class="text-ivory-dim">JWT &bull; Live</span>
+            <a href="https://github.com/Sadiqua-Parween/Rentu" target="_blank" rel="noopener noreferrer" class="text-ivory hover:text-gold transition-colors">
               GitHub &rarr;
             </a>
           </div>
         </article>
 
-        <!-- CARD 3 (WHITE): EDUCATION -->
-        <article id="education" class="bg-ivory text-obsidian border border-gold/50 rounded-xl p-6 flex flex-col justify-between space-y-5 luxury-card">
+        <!-- CARD 3 (WARM IVORY): EDUCATION -->
+        <article id="education" class="bg-ivory text-obsidian border border-crimson/20 rounded-xl p-6 flex flex-col justify-between space-y-5 luxury-card">
           <div class="space-y-4">
             <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-crimson">
               <span>Education</span>
@@ -443,17 +473,17 @@
             </div>
 
             <h3 class="font-display text-2xl uppercase tracking-wide text-obsidian leading-tight">
-              Academic Track
+              Academics
             </h3>
 
             <div class="space-y-3.5 text-xs">
               <div class="space-y-0.5">
                 <div class="flex justify-between font-mono text-[11px] text-crimson font-semibold">
                   <span>2025 &ndash; 2029</span>
-                  <span>7.57 / 10.0 CGPA</span>
+                  <span>7.57 CGPA</span>
                 </div>
-                <div class="font-semibold text-obsidian">B.Tech (Computer Science &amp; AI)</div>
-                <div class="text-obsidian/70">Newton School of Technology, S-VYASA University</div>
+                <div class="font-semibold text-obsidian">B.Tech CS &amp; AI</div>
+                <div class="text-obsidian/70">Newton School (S-VYASA)</div>
               </div>
 
               <div class="pt-2.5 border-t border-obsidian/15 space-y-0.5">
@@ -461,7 +491,7 @@
                   <span>2022 &ndash; 2024</span>
                   <span class="font-semibold text-obsidian">84.0%</span>
                 </div>
-                <div class="font-semibold text-obsidian">Intermediate (Class XII)</div>
+                <div class="font-semibold text-obsidian">Class XII</div>
                 <div class="text-obsidian/70">Sacred Heart Convent</div>
               </div>
 
@@ -470,15 +500,15 @@
                   <span>2021 &ndash; 2022</span>
                   <span class="font-semibold text-obsidian">86.0%</span>
                 </div>
-                <div class="font-semibold text-obsidian">Matriculation (Class X)</div>
+                <div class="font-semibold text-obsidian">Class X</div>
                 <div class="text-obsidian/70">Tagore Academy</div>
               </div>
             </div>
           </div>
 
           <div class="pt-3 border-t border-obsidian/15 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-crimson font-medium">
-            <span>Bengaluru, India</span>
-            <span>&#10022;</span>
+            <span>Bengaluru</span>
+            <span class="text-gold">&#10022;</span>
           </div>
         </article>
 
@@ -490,39 +520,38 @@
 
 
   <!-- ======================================================== -->
-  <!-- 4. DEEP RED METRICS STRIP (VERIFIED FACTS ONLY)          -->
-  <!--    (Matches the deep red stats bar in reference photo)   -->
+  <!-- 4. DEEP RED HIGHLIGHTS STRIP                             -->
   <!-- ======================================================== -->
-  <section class="w-full bg-crimson-deep border-y border-gold/30 py-8 px-5 sm:px-10 lg:px-16">
+  <section class="w-full bg-crimson-deep border-y border-ivory/15 py-8 px-5 sm:px-10 lg:px-16">
     <div class="w-full grid grid-cols-2 lg:grid-cols-4 gap-6 items-center text-center lg:text-left">
       
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div>
           <div class="font-display text-3xl sm:text-4xl text-ivory">7.57</div>
-          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-gold-light mt-1">CGPA / 10.0 (B.Tech AI)</div>
+          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-ivory-dim mt-1">B.Tech CGPA</div>
         </div>
-        <span class="hidden lg:inline text-gold/70 text-sm">&#10022;</span>
+        <span class="hidden lg:inline text-gold text-sm">&#10022;</span>
       </div>
 
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div>
           <div class="font-display text-3xl sm:text-4xl text-ivory">4</div>
-          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-gold-light mt-1">Upstream GNOME Issues Closed</div>
+          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-ivory-dim mt-1">GNOME Issues Closed</div>
         </div>
-        <span class="hidden lg:inline text-gold/70 text-sm">&#10022;</span>
+        <span class="hidden lg:inline text-gold text-sm">&#10022;</span>
       </div>
 
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div>
           <div class="font-display text-3xl sm:text-4xl text-ivory">&lt;75ms</div>
-          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-gold-light mt-1">Rentu MongoDB Query Latency</div>
+          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-ivory-dim mt-1">MongoDB Search</div>
         </div>
-        <span class="hidden lg:inline text-gold/70 text-sm">&#10022;</span>
+        <span class="hidden lg:inline text-gold text-sm">&#10022;</span>
       </div>
 
       <div>
         <div class="font-display text-3xl sm:text-4xl text-ivory">GNOME 52</div>
-        <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-gold-light mt-1">Merged Upstream Settings UI</div>
+        <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-ivory-dim mt-1">Upstream Settings UI</div>
       </div>
 
     </div>
@@ -530,8 +559,7 @@
 
 
   <!-- ======================================================== -->
-  <!-- 5. TECHNICAL SKILLS (01 - 05 HORIZONTAL EDITORIAL LINE)  -->
-  <!--    (Matches the "MY PROCESS" 01-05 timeline row)         -->
+  <!-- 5. TECHNICAL SKILLS (01 - 05 HORIZONTAL TIMELINE)        -->
   <!-- ======================================================== -->
   <section id="skills" class="w-full px-5 sm:px-10 lg:px-16 py-14 sm:py-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -539,79 +567,85 @@
       <!-- Left Title -->
       <div class="lg:col-span-3 space-y-3">
         <h2 class="font-display text-3xl sm:text-4xl uppercase leading-[0.95] text-ivory tracking-tight">
-          Technical<br><span class="text-gold">Skills</span>
+          Technical<br>Skills
         </h2>
         <div class="text-gold text-sm font-mono">&#10022;</div>
-        <p class="text-xs sm:text-sm text-ivory/70 leading-relaxed">
-          Languages, frameworks, databases, and tools directly from my engineering toolkit.
+        <p class="text-xs sm:text-sm text-ivory-dim leading-relaxed">
+          Core tools &amp; stack.
         </p>
       </div>
 
       <!-- Right 5-Step Connected Grid (Exact 5 resume categories) -->
       <div class="lg:col-span-9 relative">
-        <!-- Connecting horizontal gold line on desktop -->
-        <div class="hidden lg:block absolute top-5 left-5 right-5 h-px bg-gold/30 z-0"></div>
+        <div class="hidden lg:block absolute top-5 left-5 right-5 h-px bg-ivory/20 z-0"></div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
           
-          <!-- 01: Computer Language -->
-          <div class="space-y-3">
-            <div class="w-10 h-10 rounded-full bg-obsidian border border-gold flex items-center justify-center text-gold">
+          <!-- 01 -->
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-full bg-obsidian border border-ivory/40 flex items-center justify-center text-ivory">
               <i data-lucide="code" class="w-4 h-4"></i>
             </div>
             <div class="font-display text-lg text-gold">01</div>
-            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Computer Language</h3>
-            <p class="text-xs text-ivory/75 leading-relaxed">
-              JavaScript, Python, Java
-            </p>
+            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Languages</h3>
+            <ul class="text-xs text-ivory-soft/80 space-y-1">
+              <li>&bull; JavaScript</li>
+              <li>&bull; Python</li>
+              <li>&bull; Java</li>
+            </ul>
           </div>
 
-          <!-- 02: Frameworks & Libraries -->
-          <div class="space-y-3">
-            <div class="w-10 h-10 rounded-full bg-obsidian border border-gold flex items-center justify-center text-gold">
+          <!-- 02 -->
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-full bg-obsidian border border-ivory/40 flex items-center justify-center text-ivory">
               <i data-lucide="layers" class="w-4 h-4"></i>
             </div>
             <div class="font-display text-lg text-gold">02</div>
-            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Frameworks &amp; Libraries</h3>
-            <p class="text-xs text-ivory/75 leading-relaxed">
-              React, Node.js, Express JS, Tailwind CSS, FastAPI
-            </p>
+            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Frameworks</h3>
+            <ul class="text-xs text-ivory-soft/80 space-y-1">
+              <li>&bull; React &amp; Tailwind</li>
+              <li>&bull; Node &amp; Express</li>
+              <li>&bull; FastAPI</li>
+            </ul>
           </div>
 
-          <!-- 03: Databases & Data Tools -->
-          <div class="space-y-3">
-            <div class="w-10 h-10 rounded-full bg-obsidian border border-gold flex items-center justify-center text-gold">
+          <!-- 03 -->
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-full bg-obsidian border border-ivory/40 flex items-center justify-center text-ivory">
               <i data-lucide="database" class="w-4 h-4"></i>
             </div>
             <div class="font-display text-lg text-gold">03</div>
-            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Databases &amp; Data Tools</h3>
-            <p class="text-xs text-ivory/75 leading-relaxed">
-              PostgreSQL, MongoDB
-            </p>
+            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Databases</h3>
+            <ul class="text-xs text-ivory-soft/80 space-y-1">
+              <li>&bull; PostgreSQL</li>
+              <li>&bull; MongoDB</li>
+            </ul>
           </div>
 
-          <!-- 04: Courses -->
-          <div class="space-y-3">
-            <div class="w-10 h-10 rounded-full bg-obsidian border border-gold flex items-center justify-center text-gold">
+          <!-- 04 -->
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-full bg-obsidian border border-ivory/40 flex items-center justify-center text-ivory">
               <i data-lucide="book-open" class="w-4 h-4"></i>
             </div>
             <div class="font-display text-lg text-gold">04</div>
             <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Courses</h3>
-            <p class="text-xs text-ivory/75 leading-relaxed">
-              Data Structures and Algorithms
-            </p>
+            <ul class="text-xs text-ivory-soft/80 space-y-1">
+              <li>&bull; Data Structures</li>
+              <li>&bull; Algorithms</li>
+            </ul>
           </div>
 
-          <!-- 05: Version Control / Developer Tools -->
-          <div class="space-y-3">
-            <div class="w-10 h-10 rounded-full bg-obsidian border border-gold flex items-center justify-center text-gold">
+          <!-- 05 -->
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-full bg-obsidian border border-ivory/40 flex items-center justify-center text-ivory">
               <i data-lucide="git-branch" class="w-4 h-4"></i>
             </div>
             <div class="font-display text-lg text-gold">05</div>
-            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Developer Tools</h3>
-            <p class="text-xs text-ivory/75 leading-relaxed">
-              Git and Github, Docker
-            </p>
+            <h3 class="font-mono text-[11px] uppercase tracking-wider text-ivory font-semibold">Tools</h3>
+            <ul class="text-xs text-ivory-soft/80 space-y-1">
+              <li>&bull; Git &amp; GitHub</li>
+              <li>&bull; Docker</li>
+            </ul>
           </div>
 
         </div>
@@ -623,10 +657,9 @@
 
   <!-- ======================================================== -->
   <!-- 6. DEEP RED CONTACT BANNER                               -->
-  <!--    (Matches "LET'S CREATE SOMETHING Beautiful" footer)   -->
   <!-- ======================================================== -->
   <section id="contact" class="w-full px-3 sm:px-6 lg:px-10 pb-10">
-    <div class="w-full bg-gradient-to-br from-crimson via-crimson-deep to-obsidian border border-gold/40 rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+    <div class="w-full bg-gradient-to-br from-crimson via-crimson-deep to-obsidian border border-ivory/20 rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
@@ -638,64 +671,64 @@
           <div class="font-script text-4xl sm:text-5xl text-gold -mt-2">
             Impactful
           </div>
-          <p class="text-xs text-ivory/75 pt-2 leading-relaxed">
-            Open to software engineering opportunities, collaborations, and open-source discussions.
+          <p class="text-xs text-ivory-dim pt-2">
+            Open to engineering roles.
           </p>
         </div>
 
-        <!-- Center-Left: Square B&W Portrait Thumbnail + Direct Info (just like reference) -->
+        <!-- Center-Left: Warm Blended Portrait Thumbnail + Direct Info -->
         <div class="lg:col-span-4 flex items-center gap-5">
-          <div class="w-24 sm:w-28 aspect-[682/1024] rounded-lg overflow-hidden border border-gold/60 shrink-0 shadow-lg bg-ivory">
+          <div class="w-24 sm:w-28 aspect-[682/1024] rounded-lg overflow-hidden border border-ivory/35 shrink-0 shadow-lg bg-ivory">
             <img 
               src="profile.jpg" 
               alt="Sadiqua Parween" 
-              class="w-full h-full object-cover object-top grayscale contrast-105"
+              class="w-full h-full object-cover object-top thumb-blend"
             />
           </div>
 
           <div class="space-y-3 text-xs">
-            <div class="flex items-center gap-2 text-ivory/90">
+            <div class="flex items-center gap-2 text-ivory">
               <i data-lucide="mail" class="w-3.5 h-3.5 text-gold shrink-0"></i>
               <a href="mailto:falaksadiqua786@gmail.com" class="hover:text-gold transition-colors break-all">
                 falaksadiqua786@gmail.com
               </a>
             </div>
-            <div class="flex items-center gap-2 text-ivory/80">
+            <div class="flex items-center gap-2 text-ivory-dim">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold shrink-0"></i>
               <span>Bengaluru, India</span>
             </div>
             <div class="flex items-center gap-2.5 pt-1">
-              <a href="https://github.com/Sadiqua-Parween" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-gold/50 flex items-center justify-center text-ivory hover:bg-gold hover:text-obsidian transition-all" title="GitHub">
+              <a href="https://github.com/Sadiqua-Parween" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-ivory/40 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition-all" title="GitHub">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
               </a>
-              <a href="https://gitlab.gnome.org/Sadiqua" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-gold/50 flex items-center justify-center text-ivory hover:bg-gold hover:text-obsidian transition-all" title="GNOME GitLab">
+              <a href="https://gitlab.gnome.org/Sadiqua" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-ivory/40 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition-all" title="GNOME GitLab">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22.65 14.39L20.6 8.08c-.1-.32-.38-.54-.72-.54-.34 0-.62.22-.72.54l-1.95 6.01H6.79l-1.95-6.01c-.1-.32-.38-.54-.72-.54-.34 0-.62.22-.72.54L1.35 14.39c-.11.33-.01.7.25.92L12 23.36l10.4-8.05c.26-.22.36-.59.25-.92z"/></svg>
               </a>
-              <a href="https://www.linkedin.com/in/sadiquaparween/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-gold/50 flex items-center justify-center text-ivory hover:bg-gold hover:text-obsidian transition-all" title="LinkedIn">
+              <a href="https://www.linkedin.com/in/sadiquaparween/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-ivory/40 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition-all" title="LinkedIn">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Right: In-Page Contact Form + Circular Stamp -->
+        <!-- Right: Compact Contact Form -->
         <div class="lg:col-span-5 space-y-3">
           <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-3 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input type="text" id="senderName" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-md bg-obsidian/70 border border-gold/40 text-ivory placeholder-ivory/50 focus:outline-none focus:border-gold transition-colors">
-              <input type="email" id="senderEmail" required placeholder="Your Email" class="w-full px-3.5 py-2.5 rounded-md bg-obsidian/70 border border-gold/40 text-ivory placeholder-ivory/50 focus:outline-none focus:border-gold transition-colors">
+              <input type="text" id="senderName" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-md bg-obsidian/70 border border-ivory/25 text-ivory placeholder-ivory-dim/60 focus:outline-none focus:border-gold transition-colors">
+              <input type="email" id="senderEmail" required placeholder="Your Email" class="w-full px-3.5 py-2.5 rounded-md bg-obsidian/70 border border-ivory/25 text-ivory placeholder-ivory-dim/60 focus:outline-none focus:border-gold transition-colors">
             </div>
-            <textarea id="senderMessage" required rows="2" placeholder="Write your message here..." class="w-full px-3.5 py-2.5 rounded-md bg-obsidian/70 border border-gold/40 text-ivory placeholder-ivory/50 focus:outline-none focus:border-gold transition-colors"></textarea>
+            <textarea id="senderMessage" required rows="2" placeholder="Message..." class="w-full px-3.5 py-2.5 rounded-md bg-obsidian/70 border border-ivory/25 text-ivory placeholder-ivory-dim/60 focus:outline-none focus:border-gold transition-colors"></textarea>
 
             <div class="flex items-center justify-between gap-4">
-              <button type="submit" id="submitBtn" class="px-5 py-2.5 rounded-sm border border-gold text-gold hover:bg-gold hover:text-obsidian font-mono uppercase tracking-widest text-[11px] transition-all inline-flex items-center gap-2">
-                <span>Let's Work Together</span>
+              <button type="submit" id="submitBtn" class="px-5 py-2.5 rounded-sm border border-ivory/60 text-ivory hover:border-gold hover:text-gold font-mono uppercase tracking-widest text-[11px] transition-all inline-flex items-center gap-2">
+                <span>Send Message</span>
                 <span>&rarr;</span>
               </button>
 
-              <!-- Mini Gold Stamp -->
+              <!-- Mini Stamp -->
               <div class="hidden sm:flex relative w-14 h-14 items-center justify-center shrink-0">
-                <svg class="w-full h-full animate-spin-slow text-gold/80" viewBox="0 0 100 100">
+                <svg class="w-full h-full animate-spin-slow text-ivory/65" viewBox="0 0 100 100">
                   <defs>
                     <path id="footerStampCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
                   </defs>
@@ -708,8 +741,8 @@
             </div>
           </form>
 
-          <div id="formSuccessAlert" class="hidden p-2.5 rounded-md bg-obsidian/80 border border-gold/60 text-xs text-gold">
-            Thank you! Your message has been saved in local storage.
+          <div id="formSuccessAlert" class="hidden p-2.5 rounded-md bg-obsidian/80 border border-gold/50 text-xs text-ivory">
+            Message saved!
           </div>
         </div>
 
@@ -722,10 +755,10 @@
   <!-- ======================================================== -->
   <!-- 7. MINIMAL EDITORIAL FOOTER                              -->
   <!-- ======================================================== -->
-  <footer class="w-full border-t border-gold/20 py-5 px-5 sm:px-10 lg:px-16 text-[10px] font-mono uppercase tracking-[0.2em] text-ivory/60">
+  <footer class="w-full border-t border-ivory/15 py-5 px-5 sm:px-10 lg:px-16 text-[10px] font-mono uppercase tracking-[0.2em] text-ivory-dim">
     <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3">
       <div>&copy; <span id="year">2026</span> Sadiqua Parween</div>
-      <div class="text-gold/80 hidden md:block">Clean Code &bull; Open Source &bull; Real-World Impact</div>
+      <div class="text-ivory-soft/75 hidden md:block">Newton School of Technology (S-VYASA)</div>
       <div class="flex items-center gap-5">
         <a href="https://github.com/Sadiqua-Parween" target="_blank" class="hover:text-gold transition-colors">GitHub</a>
         <a href="https://gitlab.gnome.org/Sadiqua" target="_blank" class="hover:text-gold transition-colors">GitLab</a>
@@ -789,7 +822,7 @@
       const res = await LocalBackend.dispatchContact({ name, email, message });
 
       btn.disabled = false;
-      btn.innerHTML = `<span>Let's Work Together</span><span>&rarr;</span>`;
+      btn.innerHTML = `<span>Send Message</span><span>&rarr;</span>`;
 
       if (res.status === 201) {
         document.getElementById('contactForm').reset();
