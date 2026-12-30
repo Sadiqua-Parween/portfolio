@@ -72,40 +72,24 @@
     /* Atmospheric Deep Red & Black Hero Backdrop */
     .hero-atmosphere {
       background:
-        radial-gradient(ellipse 42% 56% at 50% 62%, rgba(114, 18, 30, 0.72) 0%, rgba(58, 7, 13, 0.45) 45%, rgba(11, 9, 9, 0.98) 80%),
+        radial-gradient(ellipse 46% 58% at 50% 60%, rgba(114, 18, 30, 0.72) 0%, rgba(58, 7, 13, 0.45) 45%, rgba(11, 9, 9, 0.98) 80%),
         radial-gradient(circle at 16% 42%, rgba(114, 18, 30, 0.65) 0%, rgba(11, 9, 9, 0) 48%),
         radial-gradient(circle at 86% 16%, rgba(89, 13, 22, 0.5) 0%, rgba(11, 9, 9, 0) 46%),
         #0b0909;
     }
 
-    /* Smooth feathered edge mask on the portrait container (no scissor cutout, melts into atmosphere) */
-    .portrait-feathered-wrap {
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 92%, transparent 100%),
-        linear-gradient(to right, transparent 0%, rgba(0,0,0,1) 20%, rgba(0,0,0,1) 80%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 92%, transparent 100%),
-        linear-gradient(to right, transparent 0%, rgba(0,0,0,1) 20%, rgba(0,0,0,1) 80%, transparent 100%);
-      mask-composite: intersect;
-    }
-
+    /* Warm subtle editorial tone matching the warm ivory palette */
     .portrait-warm-tone {
-      filter: contrast(1.06) brightness(0.94) sepia(0.15);
+      filter: contrast(1.04) sepia(0.08);
     }
 
-    .portrait-relight-overlay {
-      background: radial-gradient(
-        ellipse 62% 68% at 50% 45%,
-        rgba(11, 9, 9, 0) 32%,
-        rgba(89, 13, 22, 0.52) 64%,
-        rgba(11, 9, 9, 0.94) 94%
-      );
+    .portrait-frame-shadow {
+      box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.85), 0 0 40px -10px rgba(114, 18, 30, 0.45);
     }
 
     /* Warm subtle thumbnail blend in contact card */
     .thumb-blend {
-      filter: contrast(1.05) sepia(0.12);
+      filter: contrast(1.04) sepia(0.08);
     }
 
     /* Deep Red + Black luxury swatch patterns (Gold only as tiny highlight) */
@@ -177,11 +161,11 @@
         </h1>
       </div>
 
-      <!-- 3-Column Hero: Left Info | Center Blended Portrait | Right Script & Focus -->
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-4 -mt-4 sm:-mt-12 lg:-mt-28 relative z-20">
+      <!-- 3-Column Hero: Left Info | Center Framed Portrait | Right Script & Focus -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6 mt-4 sm:mt-6 pb-10 sm:pb-12 relative z-20">
         
         <!-- Left Column -->
-        <div class="lg:col-span-4 pb-6 lg:pb-14 space-y-4 order-2 lg:order-1">
+        <div class="lg:col-span-4 space-y-4 order-2 lg:order-1">
           <div class="space-y-1">
             <span class="block text-xs font-mono uppercase tracking-[0.25em] text-ivory-dim">I'm</span>
             <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-ivory leading-none">
@@ -225,21 +209,22 @@
           </div>
         </div>
 
-        <!-- Center Column: Original Portrait Blended Into Atmosphere (Not Cut Out) -->
-        <div class="lg:col-span-4 flex justify-center items-end order-1 lg:order-2">
-          <div class="relative w-72 sm:w-80 lg:w-full max-w-[390px] aspect-[682/1024] flex items-end justify-center portrait-feathered-wrap overflow-hidden">
-            <img 
-              src="profile.jpg" 
-              alt="Sadiqua Parween portrait" 
-              class="w-full h-full object-cover object-top portrait-warm-tone select-none"
-              loading="eager"
-            />
-            <div class="absolute inset-0 portrait-relight-overlay pointer-events-none"></div>
+        <!-- Center Column: Clean Framed Editorial Portrait -->
+        <div class="lg:col-span-4 flex justify-center items-center order-1 lg:order-2">
+          <div class="p-2 rounded-2xl bg-noir/90 border border-ivory/25 portrait-frame-shadow">
+            <div class="relative w-56 sm:w-64 lg:w-72 aspect-[682/1024] rounded-xl overflow-hidden bg-ivory border border-gold/30">
+              <img 
+                src="profile.jpg" 
+                alt="Sadiqua Parween portrait" 
+                class="w-full h-full object-cover object-top portrait-warm-tone select-none"
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
 
         <!-- Right Column: Script Tagline, Short Focus List & Stamp -->
-        <div class="lg:col-span-4 pb-6 lg:pb-14 flex flex-col items-start lg:items-end justify-end space-y-5 order-3">
+        <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-center space-y-5 order-3">
           
           <div class="lg:text-right space-y-1">
             <div class="font-script text-3xl sm:text-4xl text-ivory leading-tight">
